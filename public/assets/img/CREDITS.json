@@ -1,0 +1,171 @@
+{
+  "provider": "Pexels",
+  "license": "https://www.pexels.com/license/",
+  "downloadedAt": "2026-11-23",
+  "items": [
+    {
+      "file": "/assets/img/stage-live.jpg",
+      "use": "首页舞台主视觉 / 直播间背景（暗调冲茶）",
+      "slot": "overview.stage-head, live.stage-panel",
+      "source": "https://www.pexels.com/photo/8951767/",
+      "license": "Pexels License (free for commercial use, no attribution required)"
+    },
+    {
+      "file": "/assets/img/stage-pour.jpg",
+      "use": "直播旅程「开播」章节 / 复盘页头图",
+      "slot": "journey chapter 02, review.hero",
+      "source": "https://www.pexels.com/photo/17286803/",
+      "license": "Pexels License (free for commercial use, no attribution required)"
+    },
+    {
+      "file": "/assets/img/stage-set.jpg",
+      "use": "茶席全景（货盘/礼盒场景）",
+      "slot": "journey chapter 03",
+      "source": "https://www.pexels.com/photo/7596844/",
+      "license": "Pexels License (free for commercial use, no attribution required)"
+    },
+    {
+      "file": "/assets/img/stage-cups.jpg",
+      "use": "互动奉茶场景",
+      "slot": "journey chapter 03/04",
+      "source": "https://www.pexels.com/photo/8952410/",
+      "license": "Pexels License (free for commercial use, no attribution required)"
+    },
+    {
+      "file": "/assets/img/stage-archive.jpg",
+      "use": "茶仓/档案（复盘章节）",
+      "slot": "journey chapter 05",
+      "source": "https://www.pexels.com/photo/19288834/",
+      "license": "Pexels License (free for commercial use, no attribution required)"
+    },
+    {
+      "file": "/assets/img/stage-scoop.jpg",
+      "use": "选品取茶（筹备章节）",
+      "slot": "journey chapter 01",
+      "source": "https://www.pexels.com/photo/8951989/",
+      "license": "Pexels License (free for commercial use, no attribution required)"
+    },
+    {
+      "file": "/assets/img/p-longjing.jpg",
+      "use": "明前狮峰龙井 商品图",
+      "slot": "product P-01",
+      "source": "https://www.pexels.com/photo/16586298/",
+      "license": "Pexels License (free for commercial use, no attribution required)"
+    },
+    {
+      "file": "/assets/img/p-dancong.jpg",
+      "use": "凤凰蜜兰单丛 商品图",
+      "slot": "product P-02",
+      "source": "https://www.pexels.com/photo/17536089/",
+      "license": "Pexels License (free for commercial use, no attribution required)"
+    },
+    {
+      "file": "/assets/img/p-rougui.jpg",
+      "use": "武夷正岩肉桂 商品图",
+      "slot": "product P-03",
+      "source": "https://www.pexels.com/photo/19533203/",
+      "license": "Pexels License (free for commercial use, no attribution required)"
+    },
+    {
+      "file": "/assets/img/p-yinzhen.jpg",
+      "use": "荒野白毫银针 商品图",
+      "slot": "product P-04",
+      "source": "https://www.pexels.com/photo/20027143/",
+      "license": "Pexels License (free for commercial use, no attribution required)"
+    },
+    {
+      "file": "/assets/img/p-giftbox.jpg",
+      "use": "春茶三味尝鲜礼盒 商品图",
+      "slot": "product P-05",
+      "source": "https://www.pexels.com/photo/4390022/",
+      "license": "Pexels License (free for commercial use, no attribution required)"
+    },
+    {
+      "file": "/assets/img/p-jianzhan.jpg",
+      "use": "手作建盏 / 油滴单杯 商品图",
+      "slot": "product P-06",
+      "source": "https://www.pexels.com/photo/5975975/",
+      "license": "Pexels License (free for commercial use, no attribution required)"
+    }
+  ],
+  "textureAssets": [
+    {
+      "file": "/assets/img/texture-condensation.jpg",
+      "use": "液态玻璃微纹理 / 全站氛围层",
+      "slot": "liquid-glass ambient micro texture",
+      "source": "https://commons.wikimedia.org/wiki/File:Drop-of-water-condensation-pattern-backgrounds-textures.jpg",
+      "author": "Rupert Kittinger-Sereinig",
+      "license": "CC0 1.0 (public domain dedication)",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "note": "可商用、无需署名；仍在本清单保留来源与作者"
+    },
+    {
+      "file": "/assets/img/texture-frost-light.jpg",
+      "use": "浅色主题雾面玻璃底纹 / 页面氛围",
+      "slot": "liquid-glass ambient texture, light theme",
+      "source": "https://commons.wikimedia.org/wiki/File:Purple_Wet_Glass_Texture_Free_Creative_Commons_(6816226238).jpg",
+      "author": "Pink Sherbet Photography",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "note": "需保留作者与许可；已在本清单与说明文档标注"
+    },
+    {
+      "file": "/assets/img/texture-frost-dark.jpg",
+      "use": "深色主题冰裂纹玻璃底纹 / 页面氛围",
+      "slot": "liquid-glass ambient texture, dark theme",
+      "source": "https://commons.wikimedia.org/wiki/File:Textured_Glass_-_Flickr_-_sonstroem.jpg",
+      "author": "Eric Sonstroem",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "note": "需保留作者与许可；已在本清单与说明文档标注"
+    }
+  ],
+  "archiveAssets": [
+    {
+      "file": "/assets/img/art-niancha.jpg",
+      "use": "南宋茶事长卷 / 首页舞台茶事底纹",
+      "slot": "overview.stage-head",
+      "source": "https://commons.wikimedia.org/wiki/File:撵茶图轴.宋.刘松年绘.绢本设色.台北故宫博物院藏.jpg",
+      "author": "刘松年（南宋），台北故宫博物院藏",
+      "license": "Public Domain Mark 1.0 / PD-Art",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "note": "原作已进入公有领域；此图为二维作品的忠实复制，按 PD-Art 使用，可商用、无需署名"
+    },
+    {
+      "file": "/assets/img/art-doujiang.jpg",
+      "use": "南宋《斗浆图》/ 欢迎页右侧悬挂画轴",
+      "slot": "landing.lm-art-rail",
+      "source": "https://commons.wikimedia.org/wiki/File:南宋_·_斗浆图_Tea_Fighting_Southern_Song_dynasty.png",
+      "author": "南宋佚名",
+      "license": "Public Domain Mark 1.0 / PD-Art",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "note": "原作已进入公有领域；可商用、无需署名"
+    },
+    {
+      "file": "/assets/img/texture-silk-grain.jpg",
+      "use": "全站绢本颗粒 / 深色漆面与浅色宣纸的共同材质层",
+      "slot": "lumen.grain, both themes",
+      "source": "程序化生成：细绢经纬 + 双层噪点 + 轻微明度起伏，512×512，无外部图像来源",
+      "author": "本项目程序化生成",
+      "license": "Public Domain / CC0（无版权）",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "note": "不含任何原作人物、印章或画意；仅作为纸绢颗粒材质，可商用"
+    }
+  ],
+  "templateAssets": [
+    {
+      "file": "/assets/img/carbon-texture.jpg",
+      "use": "深色主题全站底纹（body 背景，随主题切换时被浅色渐变覆盖）",
+      "slot": "body (dark theme)",
+      "source": "模板包 moban/static/image/body-bg.jpg，已复制进本项目",
+      "note": "模板原目录可在交付后删除，运行时不依赖它"
+    },
+    {
+      "file": "/assets/img/page-title-bg.jpg",
+      "use": "备用页面 banner（当前未在任何样式中引用）",
+      "slot": "unused",
+      "source": "模板包 moban/static/image/page-title-bg.jpg，已复制进本项目",
+      "note": "模板原目录可在交付后删除，运行时不依赖它"
+    }
+  ]
+}

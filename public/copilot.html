@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lm-page="copilot">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>主播副驾 / 智播中枢</title>
+  
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<meta name="theme-color" content="#0c0c0d" />
+    <script src="/js/theme.js"></script>
+    <link rel="stylesheet" href="/css/companion.css" />
+    <link rel="stylesheet" href="/css/copilot-nexus.css" />
+    <link rel="stylesheet" href="/css/theme-switch.css" />
+    <link rel="stylesheet" href="/css/liquid-glass.css" />
+    <link rel="stylesheet" href="/css/lumen.css" />
+<script src="/js/liquid-glass.js" defer></script>
+<script src="/js/lumen.js" defer></script>
+</head>
+<body class="copilot-page">
+  <header class="cp-topbar">
+    <div class="cp-brand">
+      <span class="cp-brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <div>
+        <b>主播副驾</b>
+        <span>SIDECAR / SECOND SCREEN</span>
+      </div>
+    </div>
+    <div class="cp-top-status">
+      <span class="cp-pill is-live"><i class="dot" id="liveDot"></i><span id="liveText">正在连接</span></span>
+      <span class="cp-pill" id="roomPill">房间 --</span>
+      <span class="cp-pill" id="stagePill">阶段 --</span>
+    </div>
+    <div class="cp-top-actions">
+      <div class="cp-clock">
+        <span class="time" id="clock">00:00</span>
+        <button class="btn mini" id="timerBtn" type="button">开始计时</button>
+        <button class="btn mini ghost" id="timerReset" type="button">归零</button>
+      </div>
+      <div class="theme-switch" role="group" aria-label="界面主题">
+        <button type="button" data-theme-set="dark" aria-pressed="false" title="深色界面">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.7 8.7 0 1 0 10.6 10.6Z"/></svg>
+          <span>深色</span>
+        </button>
+        <button type="button" data-theme-set="light" aria-pressed="false" title="浅色界面">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg>
+          <span>浅色</span>
+        </button>
+      </div>
+      <a class="btn ghost" href="/app">主控制台</a>
+      <button class="btn primary" id="refreshBtn" type="button">刷新建议</button>
+    </div>
+  </header>
+
+  <main class="cp-shell">
+    <header class="cp-head">
+      <div class="cp-head-left">
+        <span class="cp-eyebrow">SIDECAR / ANCHOR SECOND SCREEN</span>
+        <h1>主播副驾</h1>
+        <p>只给当前这一步：一句主话术、三条要点、三项检查；价格、库存、合规与异议常驻侧栏，副驾不代操作平台。</p>
+      </div>
+      <div class="cp-boundary">
+        <b>READ ONLY</b>
+        <span>改价、发券、回复与上下架仍走人工确认；这里只投送话术与记录采纳。</span>
+      </div>
+    </header>
+
+    <div class="cp-grid">
+      <article class="card compact cp-card is-gold cp-price-card price-card">
+        <div class="cp-card-head">
+          <div class="cp-card-head-main">
+            <div class="cp-card-kicker">PRICE ANCHOR</div>
+            <div class="cp-card-title">价格锚点</div>
+            <div class="cp-card-sub" id="priceName">以商品目录为准</div>
+          </div>
+          <span class="cp-card-badge">守住底价</span>
+        </div>
+        <div class="cp-price-hero price-hero">
+          <span class="cur">¥</span><span class="num" id="livePrice">--</span>
+          <span class="name">直播间价</span>
+        </div>
+        <div id="priceRows">
+          <div class="row-line"><span class="k">牌价</span><span class="v">--</span></div>
+        </div>
+        <div class="cp-price-gap"><span>让利空间</span><b id="priceGap">--</b><em>牌价减底价</em></div>
+        <div class="price-note" id="priceNote">读取价格锚点后显示。</div>
+      </article>
+
+      <article class="card compact cp-card is-green cp-stock-card inventory-card">
+        <div class="cp-card-head">
+          <div class="cp-card-head-main">
+            <div class="cp-card-kicker">STOCK / LIVE COUNT</div>
+            <div class="cp-card-title">库存进度</div>
+            <div class="cp-card-sub">只念事实，不口头加库存</div>
+          </div>
+        </div>
+        <div class="cp-stock-line stock-line">
+          <span class="num" id="stockNum">--</span><span class="unit">件可售</span>
+        </div>
+        <div class="cp-stock-meter"><i id="stockBar"></i></div>
+        <div class="cp-stock-scale"><span>0</span><span>安全线 20</span><span>500</span></div>
+        <div id="stockRows">
+          <div class="row-line"><span class="k">播报</span><span class="v">以页面为准</span></div>
+        </div>
+        <div class="stock-foot cp-stock-foot">
+          <span id="stockProduct">商品 --</span><span>来源 商品目录</span>
+        </div>
+      </article>
+
+      <article class="card compact cp-card is-red cp-risk-card risk-card">
+        <div class="cp-card-head">
+          <div class="cp-card-head-main">
+            <div class="cp-card-kicker">GUARDRAIL / LINE BY LINE</div>
+            <div class="cp-card-title">合规风险</div>
+            <div class="cp-card-sub">逐句检查，不替代平台审核</div>
+          </div>
+          <span class="pill red card-badge" id="riskBadge">待检查</span>
+        </div>
+        <ul class="cp-risk-list risk-list" id="riskList">
+          <li class="empty-note">等待本场话术。</li>
+        </ul>
+        <div class="cp-risk-scope risk-scope"><span>极限词</span><span>价格不一致</span><span>医疗承诺</span><span>隐私信息</span></div>
+        <div class="cp-risk-tech"><span>规则包 6 条</span><span>逐句扫描</span><span>平台审核为准</span></div>
+      </article>
+
+      <article class="card cue-card cp-cue">
+        <div class="cp-cue-head">
+          <div class="cp-cue-head-main">
+            <div class="cp-cue-kicker">CURRENT CUE / <em>LIVE</em></div>
+            <div class="cp-cue-title">接下来 30 秒</div>
+            <div class="cp-cue-sub">只做当前这一步，讲完再往下</div>
+          </div>
+          <div class="cp-cue-live"><i></i>ON AIR</div>
+          <span class="pill red card-badge" id="cueBadge">等待</span>
+        </div>
+
+        <div class="cp-script cue-focus">
+          <div class="cp-script-label"><span id="cueLabel">当前动作 / CUE 01</span><span>ONE LINE</span></div>
+          <div class="cp-script-text text" id="cueText">正在向中枢取本场建议。</div>
+          <div class="cp-script-hint hint" id="cueHint">连接后，这里只显示最该说的一句话。</div>
+        </div>
+
+        <div class="cp-cue-steps-label"><span>编号口播要点 / 3 STEPS</span><span>投送即进提词器 A 区</span></div>
+        <div class="cue-steps" id="cueSteps"></div>
+
+        <div class="preflight">
+          <div class="preflight-head">开播前检查 <span id="preflightCount">0 / 3</span></div>
+          <div class="preflight-grid" id="preflightGrid">
+            <button class="preflight-item" data-check="stock" type="button"><span class="box"></span>库存已核对</button>
+            <button class="preflight-item" data-check="floor" type="button"><span class="box"></span>底价已记住</button>
+            <button class="preflight-item" data-check="prompter" type="button"><span class="box"></span>提词器已投送</button>
+          </div>
+        </div>
+
+        <div class="cue-note"><b>只读边界</b>副驾不替主播操作平台：投送话术、记录采纳、提醒库存与风险；改价、发券、回复仍走人工确认。</div>
+
+        <div class="cp-evidence">
+          <div class="cp-evidence-head">本步依据 / EVIDENCE <span>3 项</span></div>
+          <div class="cp-evidence-grid">
+            <div><span>库存</span><b id="evidenceStock">--</b></div>
+            <div><span>底价</span><b id="evidenceFloor">--</b></div>
+            <div><span>风险</span><b id="evidenceRisk">--</b></div>
+          </div>
+        </div>
+
+        <div class="cp-say">
+          <div class="cp-say-col is-do">
+            <b>说</b>
+            <span>真实库存与页面价</span>
+            <span>产地 / 采摘 / 冲泡参数</span>
+            <span>每泡成本，先拆再报</span>
+          </div>
+          <div class="cp-say-col is-no">
+            <b>不说</b>
+            <span>低于底价或口头让利</span>
+            <span>口头加库存 / 当天发货</span>
+            <span>功效、年份与稀缺性</span>
+          </div>
+        </div>
+
+        <div class="cue-actions cp-cue-actions">
+          <button class="btn signal" id="sendBtn" type="button">投到提词器</button>
+          <button class="btn" id="copyCue" type="button">复制这句</button>
+          <button class="btn ghost" id="doneBtn" type="button">标记已讲</button>
+        </div>
+
+        <div class="cp-cue-tech">
+          <span>参考语速 4.2 字 / 秒</span>
+          <span>建议停顿 2s</span>
+          <span>参考音量 -12 dB</span>
+        </div>
+        <div class="cue-footnote cp-cue-foot" id="cueFootnote">投送后提词器会停在 A 区，直到你点恢复信号。</div>
+      </article>
+
+      <article class="card compact cp-card is-red cp-objection-card objection-card">
+        <div class="cp-card-head">
+          <div class="cp-card-head-main">
+            <div class="cp-card-kicker">OBJECTIONS / LIVE QUEUE</div>
+            <div class="cp-card-title">实时异议</div>
+            <div class="cp-card-sub">先接住情绪，再给可核验的事实</div>
+          </div>
+        </div>
+        <div class="cp-objection-total"><b id="objectionTotal">0</b><span>次本场</span></div>
+        <ul class="mini-list" id="objectionList">
+          <li class="empty-note">评论区出现价格、冲泡、发货等问题后，这里按次数排序。</li>
+        </ul>
+        <div class="cue-actions">
+          <button class="btn mini" id="copyObjection" type="button">复制首条应对话术</button>
+        </div>
+        <div class="objection-flow">
+          <span><b>01</b>接住情绪</span>
+          <span><b>02</b>给可核验事实</span>
+          <span><b>03</b>回到当前动作</span>
+        </div>
+        <div class="objection-tip">不在评论区争辩；高频项先处理，再继续讲货。</div>
+      </article>
+
+      <article class="card compact cp-card is-blue cp-facts-card facts-card">
+        <div class="cp-card-head">
+          <div class="cp-card-head-main">
+            <div class="cp-card-kicker">PRODUCT FACTS / MEMORY</div>
+            <div class="cp-card-title">商品事实卡</div>
+            <div class="cp-card-sub">产地、参数与故事，讲之前先看一眼</div>
+          </div>
+          <span class="cp-card-badge">事实交给 AI</span>
+        </div>
+        <div class="facts-grid" id="factsGrid">
+          <div class="fact-item"><div class="k">产地</div><div class="v">读取中</div></div>
+        </div>
+        <div class="human-note" id="humanNote">口感、故事与情绪留给真人；AI 只负责记忆、计算与提醒。</div>
+        <div class="cp-facts-order">
+          <b>讲解顺序 / ORDER</b>
+          <span><i>01</i>产地</span>
+          <span><i>02</i>参数</span>
+          <span><i>03</i>故事</span>
+        </div>
+        <div class="cp-facts-source"><span>来源</span><b id="factsSource">product-catalog</b></div>
+        <div class="cp-facts-check">
+          <div><span>检测报告</span><b>以页面资质为准</b></div>
+          <div><span>售后规则</span><b>以平台规则为准</b></div>
+        </div>
+        <div class="cp-facts-boundary">
+          <span class="is-ok">可讲 产地 / 工艺 / 参数</span>
+          <span class="is-no">不讲 功效 / 年份 / 稀缺</span>
+        </div>
+      </article>
+    </div>
+
+    <details class="cp-more">
+      <summary><span>更多 / ADOPTION + NEXT RUN</span><b>采纳记录与下一场脚本</b><i></i></summary>
+      <div class="cp-foot">
+        <article class="card compact cp-card is-green cp-feedback-card feedback-card">
+        <div class="cp-card-head">
+          <div class="cp-card-head-main">
+            <div class="cp-card-kicker">ADOPTION / SHADOW ONLY</div>
+            <div class="cp-card-title">采纳记录</div>
+            <div class="cp-card-sub">只写影子统计，不改平台动作</div>
+          </div>
+        </div>
+        <div class="cp-feedback-rate feedback-rate"><span class="num" id="adoptRate">--</span><span class="pct">采纳率</span></div>
+        <div class="feedback-counts"><span>展示 <b id="shownCount">0</b></span><span>采纳 <b id="adoptedCount">0</b></span><span>忽略 <b id="dismissedCount">0</b></span></div>
+        <div class="feedback-actions">
+          <button class="btn mini primary" id="adoptBtn" type="button">采纳本轮</button>
+          <button class="btn mini ghost" id="dismissBtn" type="button">忽略本轮</button>
+        </div>
+        <div class="feedback-state" id="feedbackState"></div>
+      </article>
+
+      <article class="card compact cp-card is-violet plan-card">
+        <div class="cp-card-head">
+          <div class="cp-card-head-main">
+            <div class="cp-card-kicker">NEXT RUN / PREP</div>
+            <div class="cp-card-title">下一场怎么打</div>
+            <div class="cp-card-sub" id="planSlot">按本场数据生成，不替代人工排期</div>
+          </div>
+          <a class="btn mini ghost" href="/operator.html" target="_blank" rel="noreferrer">去运营工作台</a>
+        </div>
+        <div class="plan-grid">
+          <ul class="plan-list" id="planScript">
+            <li><span>01</span>读取下一场脚本</li>
+          </ul>
+          <ul class="plan-improve" id="planImprove">
+            <li>读取本场复盘。</li>
+          </ul>
+        </div>
+      </article>
+      </div>
+    </details>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const STAGE_LABEL = { prep: '开播前', ready: '待开播', live: '直播中', paused: '已暂停', ended: '已收场', reviewed: '已复盘' };
+    const state = {
+      roomId: new URLSearchParams(location.search).get('roomId') || '',
+      card: null,
+      cardAt: 0,
+      step: 0,
+      completed: false,
+      decided: false,
+      shadow: null,
+      plan: null,
+      seconds: 0,
+      running: false,
+      checks: {},
+    };
+    const CHECK_KEY = 'zhibo.copilot.preflight';
+    try { state.checks = JSON.parse(localStorage.getItem(CHECK_KEY) || '{}') || {}; } catch (_) { state.checks = {}; }
+    let ticker = null;
+    let source = null;
+    let channel = null;
+    try { channel = new BroadcastChannel('zhibo-prompter'); } catch (_) { channel = null; }
+
+    function esc(value) {
+      return String(value === null || value === undefined ? '' : value)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function num(value, fallback = '--') {
+      if (value === null || value === undefined || value === '') return fallback;
+      return Number(value).toLocaleString('zh-CN');
+    }
+
+    function pct(value) {
+      if (value === null || value === undefined) return '--';
+      return (Number(value) * 100).toFixed(0) + '%';
+    }
+
+    function toast(message) {
+      const node = $('toast');
+      node.textContent = message;
+      node.classList.add('show');
+      clearTimeout(toast.timer);
+      toast.timer = setTimeout(() => node.classList.remove('show'), 2200);
+    }
+
+    function roomQuery() {
+      return state.roomId ? '?roomId=' + encodeURIComponent(state.roomId) : '';
+    }
+
+    async function copyText(text, label) {
+      if (!text) return;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const area = document.createElement('textarea');
+          area.value = text;
+          area.setAttribute('readonly', '');
+          area.style.position = 'fixed';
+          area.style.opacity = '0';
+          document.body.appendChild(area);
+          area.select();
+          document.execCommand('copy');
+          area.remove();
+        }
+        toast((label || '话术') + '已复制');
+      } catch (_) {
+        toast('复制失败，请手动选中文本');
+      }
+    }
+
+    function currentSteps() {
+      return (state.card && state.card.next30s) || [];
+    }
+
+    function currentCue() {
+      const steps = currentSteps();
+      if (!steps.length) return '';
+      return realCue(steps[Math.min(state.step, steps.length - 1)] || '');
+    }
+
+    function realCue(value) {
+      const text = String(value === null || value === undefined ? '' : value);
+      const stock = state.card && state.card.inventory ? state.card.inventory.stock : null;
+      if (stock === null || stock === undefined) return text;
+      return text.replace(/XX/g, num(stock, '0'));
+    }
+
+    function renderCue() {
+      const steps = currentSteps();
+      const badge = $('cueBadge');
+      badge.textContent = state.completed ? '已完成' : (state.card ? '待讲' : '等待');
+      const label = $('cueLabel');
+      const text = $('cueText');
+      const hint = $('cueHint');
+      if (state.completed) {
+        label.textContent = '本组动作 / 完成';
+        text.textContent = '这一组已经讲完，点刷新取下一组建议。';
+        hint.textContent = '如果直播间还在继续，按评论区和库存变化重新取一次。';
+      } else if (steps.length) {
+        label.textContent = '当前动作 / CUE ' + String(state.step + 1).padStart(2, '0');
+        text.textContent = realCue(steps[Math.min(state.step, steps.length - 1)]);
+        const hints = [
+          '先讲事实，再讲感受；价格与库存以页面为准。',
+          '说慢一点，留两秒给评论区反应。',
+          '收口前再看一眼库存，不口头加量。',
+        ];
+        hint.textContent = hints[Math.min(state.step, hints.length - 1)];
+      } else {
+        label.textContent = '当前动作 / CUE 01';
+        text.textContent = '中枢还没有给出本场建议。';
+        hint.textContent = '确认服务在运行，再点右上角刷新建议。';
+      }
+      $('cueSteps').innerHTML = steps.map((step, index) => {
+        const active = !state.completed && index === state.step ? ' current' : '';
+        return '<div class="cue-step' + active + '">' +
+          '<span class="no">' + String(index + 1).padStart(2, '0') + '</span>' +
+          '<span class="txt">' + esc(realCue(step)) + '</span>' +
+          '<button class="btn step-btn" data-step="' + index + '" type="button">投送</button>' +
+          '</div>';
+      }).join('');
+      $('doneBtn').textContent = state.completed ? '已讲完' : '标记已讲';
+      $('doneBtn').disabled = state.completed || !steps.length;
+    }
+
+    function renderPrice(card) {
+      const anchor = card.priceAnchor || {};
+      $('priceName').textContent = anchor.name || '以商品目录为准';
+      $('livePrice').textContent = num(anchor.livePrice);
+      const rows = [
+        ['牌价', anchor.listPrice === null || anchor.listPrice === undefined ? '--' : '¥' + num(anchor.listPrice)],
+        ['底价', anchor.floorPrice === null || anchor.floorPrice === undefined ? '--' : '¥' + num(anchor.floorPrice)],
+        ['每泡成本', anchor.perBrew === null || anchor.perBrew === undefined ? '--' : '¥' + String(anchor.perBrew) + ' / 3g'],
+        ['毛利率', anchor.margin === null || anchor.margin === undefined ? '--' : pct(anchor.margin)],
+      ];
+      $('priceRows').innerHTML = rows.map(([k, v]) =>
+        '<div class="row-line"><span class="k">' + k + '</span><span class="v">' + v + '</span></div>'
+      ).join('');
+      $('priceNote').textContent = anchor.note || '价格以直播间页面为准，不口头承诺低于底价。';
+      const gap = Number(anchor.listPrice || 0) - Number(anchor.floorPrice || 0);
+      $('priceGap').textContent = gap > 0 ? '¥' + num(gap) : '--';
+    }
+
+    function renderInventory(card) {
+      const inventory = card.inventory || {};
+      const stock = Number(inventory.stock || 0);
+      $('stockNum').textContent = num(stock, '0');
+      $('stockProduct').textContent = '商品 ' + (inventory.productId || '--');
+      const meter = $('stockBar');
+      if (meter) meter.style.width = Math.max(2, Math.min(100, Math.round((stock / 500) * 100))) + '%';
+      $('stockRows').innerHTML =
+        '<div class="row-line"><span class="k">预警线</span><span class="v">20 件</span></div>' +
+        '<div class="row-line"><span class="k">播报</span><span class="v">真实库存，不口头加量</span></div>' +
+        '<div class="row-line"><span class="k">提醒</span><span class="v">' + (stock <= 20 ? '库存偏低，先收口' : '库存充足，按节奏讲') + '</span></div>';
+    }
+
+    function responseFor(label, anchor) {
+      const name = String(label || '');
+      if (name.indexOf('价格') >= 0 || name.indexOf('贵') >= 0) {
+        const per = anchor && anchor.perBrew ? '约 ¥' + anchor.perBrew + ' 一泡（3g）' : '按每泡拆分';
+        return '先接住“贵”的感受，再拆成本：' + per + '。不报底价，不承诺低于页面价。';
+      }
+      if (name.indexOf('冲泡') >= 0 || name.indexOf('怎么泡') >= 0) {
+        return '按商品参数卡演示水温、投茶量与出汤时间，不额外承诺口感。';
+      }
+      if (name.indexOf('发货') >= 0 || name.indexOf('库存') >= 0) {
+        return '只念页面实时库存与售后规则，不承诺加库存或当天发货。';
+      }
+      if (name.indexOf('口感') >= 0 || name.indexOf('味道') >= 0) {
+        return '先讲产地与工艺参数，再把真实感受留给主播本人。';
+      }
+      if (name.indexOf('真') >= 0 || name.indexOf('信任') >= 0 || name.indexOf('正品') >= 0) {
+        return '只讲可核验的产地、检测报告与售后，不做口头保证。';
+      }
+      return '先回应关切，再回到商品事实卡；不编造参数与承诺。';
+    }
+
+    function renderObjections(card) {
+      const rows = card.objections || [];
+      const anchor = card.priceAnchor || {};
+      const total = rows.reduce((sum, item) => sum + Number(item.count || 0), 0);
+      $('objectionTotal').textContent = String(total);
+      const displayRows = rows.length ? rows : [
+        { label: '价格', count: 0 },
+        { label: '冲泡', count: 0 },
+      ];
+      $('objectionList').innerHTML = displayRows.map((item) =>
+        '<li class="objection-item">' +
+        '<span class="name">' + esc(item.label || '其他') + '</span>' +
+        '<span class="count">' + (Number(item.count || 0) > 0 ? num(item.count, '0') + ' 次' : '预备') + '</span>' +
+        '<span class="objection-response">' + esc(responseFor(item.label, anchor)) + '</span>' +
+        '</li>'
+      ).join('');
+    }
+
+    function renderRisk(card) {
+      const rows = (card.riskLines || []).filter(Boolean);
+      const badge = $('riskBadge');
+      if (!rows.length) {
+        badge.className = 'pill jade card-badge';
+        badge.textContent = '未见风险';
+        $('riskList').innerHTML = '<li class="cp-risk-safe"><span>✓</span><div><b>当前话术未见风险</b>6 条规则逐句通过，继续按事实卡讲。</div></li>';
+        return;
+      }
+      badge.className = 'pill red card-badge';
+      badge.textContent = rows.length + ' 条提醒';
+      $('riskList').innerHTML = rows.map((line) => '<li>' + esc(line) + '</li>').join('');
+    }
+
+    function renderFacts(card) {
+      const facts = card.facts || {};
+      const params = facts.params && typeof facts.params === 'object' ? facts.params : {};
+      const items = [];
+      items.push(['产地', facts.origin || '未写入']);
+      Object.keys(params).slice(0, 3).forEach((key) => {
+        const value = params[key];
+        items.push([key, typeof value === 'object' ? JSON.stringify(value) : String(value)]);
+      });
+      if (facts.story) items.push(['故事', facts.story]);
+      $('factsGrid').innerHTML = items.map(([key, value]) =>
+        '<div class="fact-item' + (key === '故事' ? ' fact-story' : '') + '"><div class="k">' +
+        esc(key) + '</div><div class="v">' + esc(value) + '</div></div>'
+      ).join('');
+      $('humanNote').textContent = card.humanNote || '口感、故事与情绪留给真人；AI 只负责记忆、计算与提醒。';
+      if ($('factsSource')) $('factsSource').textContent = facts.source || 'product-catalog';
+    }
+
+    function renderCard(card) {
+      state.card = card;
+      state.cardAt = Date.now();
+      state.step = 0;
+      state.completed = false;
+      state.decided = false;
+      state.roomId = card.roomId || state.roomId;
+      $('roomPill').textContent = '房间 ' + (state.roomId || '--');
+      $('stagePill').textContent = '阶段 ' + (STAGE_LABEL[card.stage] || card.stage || '--');
+      $('liveText').textContent = '已连接中枢';
+      $('liveDot').className = 'dot on';
+      $('cueFootnote').textContent = '建议编号 ' + (card.id || '--') + '；副驾只读，平台动作仍需人工确认。';
+      renderCue();
+      renderPrice(card);
+      renderInventory(card);
+      renderObjections(card);
+      renderRisk(card);
+      renderFacts(card);
+      const stock = card.inventory && card.inventory.stock;
+      const floor = card.priceAnchor && card.priceAnchor.floorPrice;
+      $('evidenceStock').textContent = stock === null || stock === undefined ? '--' : num(stock, '0') + ' 件';
+      $('evidenceFloor').textContent = floor === null || floor === undefined ? '--' : '¥' + num(floor);
+      $('evidenceRisk').textContent = ((card.riskLines || []).filter(Boolean).length || 0) + ' 条';
+      $('feedbackState').textContent = '';
+      $('adoptBtn').disabled = false;
+      $('dismissBtn').disabled = false;
+    }
+
+    function sendZone(text, meta, label) {
+      if (!text) { toast('还没有可投送的内容'); return; }
+      const message = { type: 'inject', zone: 'a', text: text, meta: meta || '副驾投送', at: Date.now() };
+      try { localStorage.setItem('zhibo.prompter.lastInject', JSON.stringify(message)); } catch (_) {}
+      if (channel) { try { channel.postMessage(message); } catch (_) {} }
+      toast('已投到提词器 A 区');
+    }
+
+    function renderShadow(report) {
+      state.shadow = report || null;
+      const side = (report && report.sidecar) || {};
+      $('adoptRate').textContent = side.adoptionRate === null || side.adoptionRate === undefined ? '--' : pct(side.adoptionRate);
+      $('shownCount').textContent = num(side.shown, '0');
+      $('adoptedCount').textContent = num(side.adopted, '0');
+      $('dismissedCount').textContent = num(side.dismissed, '0');
+    }
+
+    function renderPlan(plan) {
+      state.plan = plan || null;
+      if (!plan) return;
+      const slot = plan.schedule || {};
+      $('planSlot').textContent = [slot.suggestedSlot, slot.durationMin ? slot.durationMin + ' 分钟' : '', slot.basis]
+        .filter(Boolean).join(' / ') || '按本场数据生成，不替代人工排期';
+      const scripts = plan.script || [];
+      $('planScript').innerHTML = scripts.map((line, index) =>
+        '<li><span>' + String(index + 1).padStart(2, '0') + '</span>' + esc(line) + '</li>'
+      ).join('') || '<li class="empty-note">暂无下一场脚本。</li>';
+      const improvements = plan.improvements || [];
+      const lessons = plan.causalLesson || [];
+      const rows = improvements.concat(lessons).slice(0, 4);
+      $('planImprove').innerHTML = rows.map((line) => '<li>' + esc(line) + '</li>').join('')
+        || '<li>本场数据还不足以生成改进项。</li>';
+    }
+
+    async function loadSidecar() {
+      try {
+        const response = await fetch('/api/copilot/sidecar' + roomQuery(), { cache: 'no-store' });
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const payload = await response.json();
+        if (payload && payload.card) renderCard(payload.card);
+        else throw new Error('缺少侧屏数据');
+      } catch (error) {
+        $('liveDot').className = 'dot bad';
+        $('liveText').textContent = '中枢未连接';
+        $('cueText').textContent = '无法读取副驾建议';
+        $('cueHint').textContent = '确认本地服务仍在运行，再点刷新建议。错误：' + error.message;
+      }
+    }
+
+    async function loadShadow() {
+      try {
+        const response = await fetch('/api/copilot/shadow' + roomQuery(), { cache: 'no-store' });
+        if (!response.ok) return;
+        const payload = await response.json();
+        if (payload && payload.report) renderShadow(payload.report);
+      } catch (_) {}
+    }
+
+    async function loadPlan() {
+      try {
+        const response = await fetch('/api/copilot/plan' + roomQuery(), { cache: 'no-store' });
+        if (!response.ok) return;
+        const payload = await response.json();
+        if (payload && payload.plan) renderPlan(payload.plan);
+      } catch (_) {}
+    }
+
+    async function decide(adopted) {
+      if (!state.card || state.decided) return;
+      const id = state.card.id;
+      if (!id) { toast('本轮建议缺少编号'); return; }
+      const latency = Math.max(0, Date.now() - state.cardAt);
+      try {
+        const response = await fetch('/api/copilot/adoption', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            suggestionId: id,
+            adopted: adopted,
+            roomId: state.roomId,
+            humanAction: 'sidecar',
+            note: adopted ? '副驾页面采纳' : '副驾页面忽略',
+            latencyMs: latency,
+          }),
+        });
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        state.decided = true;
+        $('adoptBtn').disabled = true;
+        $('dismissBtn').disabled = true;
+        $('feedbackState').textContent = (adopted ? '已记录采纳' : '已记录忽略') + '，用时 ' + (latency / 1000).toFixed(1) + ' 秒';
+        toast(adopted ? '本轮建议记为已采纳' : '本轮建议记为已忽略');
+        loadShadow();
+      } catch (error) {
+        toast('记录失败：' + error.message);
+      }
+    }
+
+    function renderChecks() {
+      const keys = ['stock', 'floor', 'prompter'];
+      $('preflightGrid').querySelectorAll('[data-check]').forEach((button) => {
+        const key = button.dataset.check;
+        button.classList.toggle('on', !!state.checks[key]);
+      });
+      const done = keys.filter((key) => state.checks[key]).length;
+      $('preflightCount').textContent = done + ' / 3';
+    }
+
+    function toggleCheck(key) {
+      state.checks[key] = !state.checks[key];
+      try { localStorage.setItem(CHECK_KEY, JSON.stringify(state.checks)); } catch (_) {}
+      renderChecks();
+    }
+
+    function renderClock() {
+      const total = Math.max(0, state.seconds);
+      const hour = Math.floor(total / 3600);
+      const minute = Math.floor((total % 3600) / 60);
+      const second = total % 60;
+      $('clock').textContent = [hour, minute, second].map((part) => String(part).padStart(2, '0')).join(':');
+    }
+
+    function toggleTimer() {
+      state.running = !state.running;
+      $('timerBtn').textContent = state.running ? '暂停' : '继续';
+      $('timerBtn').classList.toggle('primary', state.running);
+      if (state.running) {
+        ticker = setInterval(() => { state.seconds += 1; renderClock(); }, 1000);
+        toast('本场计时已开始');
+      } else {
+        clearInterval(ticker);
+        ticker = null;
+        toast('计时已暂停');
+      }
+    }
+
+    function connect() {
+      try {
+        source = new EventSource('/api/events');
+        source.addEventListener('hello', () => {
+          $('liveDot').className = 'dot on';
+          $('liveText').textContent = '已连接中枢';
+        });
+        source.addEventListener('copilot.sidecar', (event) => {
+          try {
+            const payload = JSON.parse(event.data).payload || {};
+            if (state.roomId && payload.roomId && payload.roomId !== state.roomId) return;
+            renderCard(payload);
+          } catch (_) {}
+        });
+        source.addEventListener('plan', (event) => {
+          try {
+            const payload = JSON.parse(event.data).payload || {};
+            if (payload && payload.script) renderPlan(payload);
+          } catch (_) {}
+        });
+        source.onerror = () => {
+          $('liveDot').className = 'dot';
+          $('liveText').textContent = '重连中';
+        };
+      } catch (_) {}
+    }
+
+    $('sendBtn').addEventListener('click', () => {
+      sendZone(currentCue(), '副驾投送 / CUE ' + String(state.step + 1).padStart(2, '0'), '当前动作');
+      if (!state.checks.prompter) toggleCheck('prompter');
+    });
+    $('copyCue').addEventListener('click', () => copyText(currentCue(), '当前动作'));
+    $('doneBtn').addEventListener('click', () => {
+      const steps = currentSteps();
+      if (!steps.length || state.completed) return;
+      if (state.step >= steps.length - 1) {
+        state.completed = true;
+        toast('本组动作已讲完');
+      } else {
+        state.step += 1;
+        toast('已进入下一步');
+      }
+      renderCue();
+    });
+    $('cueSteps').addEventListener('click', (event) => {
+      const button = event.target.closest('[data-step]');
+      if (!button) return;
+      const index = Number(button.dataset.step);
+      const text = currentSteps()[index];
+      if (text) sendZone(text, '副驾投送 / CUE ' + String(index + 1).padStart(2, '0'), '该步话术');
+    });
+    $('preflightGrid').addEventListener('click', (event) => {
+      const button = event.target.closest('[data-check]');
+      if (button) toggleCheck(button.dataset.check);
+    });
+    $('copyObjection').addEventListener('click', () => {
+      const first = (state.card && state.card.objections || [])[0];
+      if (!first) { toast('还没有异议可复制'); return; }
+      copyText(responseFor(first.label, state.card.priceAnchor), '应对话术');
+    });
+    $('adoptBtn').addEventListener('click', () => decide(true));
+    $('dismissBtn').addEventListener('click', () => decide(false));
+    $('refreshBtn').addEventListener('click', () => {
+      loadSidecar();
+      loadShadow();
+      loadPlan();
+      toast('正在取最新建议');
+    });
+    $('timerBtn').addEventListener('click', toggleTimer);
+    $('timerReset').addEventListener('click', () => {
+      state.seconds = 0;
+      state.running = false;
+      clearInterval(ticker);
+      ticker = null;
+      $('timerBtn').textContent = '开始计时';
+      $('timerBtn').classList.remove('primary');
+      renderClock();
+      toast('本场计时已归零');
+    });
+
+    renderClock();
+    renderChecks();
+    loadSidecar();
+    loadShadow();
+    loadPlan();
+    connect();
+  </script>
+</body>
+</html>
